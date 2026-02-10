@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>მიყვარხარ ჩემო</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ბარათი */
+.card {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 28px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    text-align: center;
+    max-width: 92%;
+    z-index: 2;
+}
+
+/* ფოტო */
+.photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+/* კითხვა */
+h1 {
+    color: #e75480;
+    font-size: 23px;
+    line-height: 1.5;
+    min-height: 90px;
+}
+
+/* ღილაკები */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 25px;
+    position: relative;
+}
+
+button {
+    border: none;
+    padding: 14px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background: #ff4f8b;
+    color: white;
+}
+
+#no {
+    background: #ffd1dc;
+    color: #a60040;
+}
+
+/* საბოლოო ტექსტი */
+.message {
+    display: none;
+    font-size: 26px;
+    color: #ff2f7a;
+}
+
+/* ფონური გულები */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    opacity: 0.7;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+    }
+}
+
+/* აფეთქება */
+.confetti {
+    position: absolute;
+    font-size: 24px;
+    animation: explode 1.5s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <img src="photo.jpg" class="photo">
+
+    <h1 id="question"></h1>
+
+    <div class="buttons" id="buttons">
+        <button id="yes">კი 💖</button>
+        <button id="no">არა 🙈</button>
+    </div>
+
+    <div class="message" id="msg">
+        დიდი მადლობა 💞<br>
+        ყვეეელაზე ბედნიერი ვარ ჩემო 😍
+    </div>
+</div>
+
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+/* ტექსტის ეფექტი */
+const text = "ანუკა, დიდი მოკრძალებით,\nიქნები ჩემი ვალენტინი? 💕";
+let i = 0;
+const q = document.getElementById("question");
+
+function typeText() {
+    if (i < text.length) {
+        q.innerHTML += text[i] === "\n" ? "<br>" : text[i];
+        i++;
+        setTimeout(typeText, 50);
+    }
+}
+typeText();
+
+/* ღილაკები */
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const msg = document.getElementById("msg");
+const song = document.getElementById("song");
+
+let scale = 1;
+
+noBtn.addEventListener("mouseenter", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.transform =
+        `translate(${Math.random()*200-100}px, ${Math.random()*100-50}px)`;
+});
+
+noBtn.addEventListener("click", () => {
+    scale += 0.2;
+    yesBtn.style.transform = `scale(${scale})`;
+});
+
+/* ფონური გულები */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+/* კი */
+yesBtn.addEventListener("click", () => {
+    document.getElementById("buttons").style.display = "none";
+    q.style.display = "none";
+    msg.style.display = "block";
+    song.play();
+    celebrate();
+});
+
+/* აფეთქება */
+function celebrate() {
+    for (let i = 0; i < 30; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.innerText = "💖";
+        c.style.left = "50%";
+        c.style.top = "50%";
+        c.style.setProperty("--x", Math.random()*400-200 + "px");
+        c.style.setProperty("--y", Math.random()*400-200 + "px");
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 1500);
+    }
+}
+</script>
+
+</body>
+</html>
